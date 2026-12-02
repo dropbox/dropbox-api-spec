@@ -5821,7 +5821,18 @@ components:
       - $ref: '#/components/schemas/sharing_apiv2.PermissionDeniedReason.folder_is_inside_shared_folder'
       - $ref: '#/components/schemas/sharing_apiv2.PermissionDeniedReason.restricted_by_parent_folder'
       - $ref: '#/components/schemas/sharing_apiv2.PermissionDeniedReason.insufficient_plan'
+      - $ref: '#/components/schemas/sharing_apiv2.PermissionDeniedReason.folder_contains_shared_folder'
       - $ref: '#/components/schemas/sharing_apiv2.PermissionDeniedReason.other'
+    sharing_apiv2.PermissionDeniedReason.folder_contains_shared_folder:
+      description: Folder contains another shared folder.
+      properties:
+        .tag:
+          enum:
+          - folder_contains_shared_folder
+          type: string
+      required:
+      - .tag
+      type: object
     sharing_apiv2.PermissionDeniedReason.folder_is_inside_shared_folder:
       description: Folder is inside of another shared folder.
       properties:
@@ -5861,6 +5872,7 @@ components:
         .tag:
           not:
             enum:
+            - folder_contains_shared_folder
             - folder_is_inside_shared_folder
             - folder_is_limited_team_folder
             - insufficient_plan
@@ -9085,6 +9097,8 @@ components:
       - $ref: '#/components/schemas/sharing_apiv2.UnshareFolderError.team_folder'
       - $ref: '#/components/schemas/sharing_apiv2.UnshareFolderError.no_permission'
       - $ref: '#/components/schemas/sharing_apiv2.UnshareFolderError.too_many_files'
+      - $ref: '#/components/schemas/sharing_apiv2.UnshareFolderError.folder_is_inside_shared_folder'
+      - $ref: '#/components/schemas/sharing_apiv2.UnshareFolderError.folder_contains_shared_folder'
       - $ref: '#/components/schemas/sharing_apiv2.UnshareFolderError.other'
     sharing_apiv2.UnshareFolderError.access_error:
       properties:
@@ -9097,6 +9111,26 @@ components:
       required:
       - .tag
       - access_error
+      type: object
+    sharing_apiv2.UnshareFolderError.folder_contains_shared_folder:
+      description: This shared folder contains another shared folder.
+      properties:
+        .tag:
+          enum:
+          - folder_contains_shared_folder
+          type: string
+      required:
+      - .tag
+      type: object
+    sharing_apiv2.UnshareFolderError.folder_is_inside_shared_folder:
+      description: This shared folder is inside another shared folder
+      properties:
+        .tag:
+          enum:
+          - folder_is_inside_shared_folder
+          type: string
+      required:
+      - .tag
       type: object
     sharing_apiv2.UnshareFolderError.no_permission:
       description: The current user does not have permission to perform this action.
@@ -9117,6 +9151,8 @@ components:
           not:
             enum:
             - access_error
+            - folder_contains_shared_folder
+            - folder_is_inside_shared_folder
             - no_permission
             - team_folder
             - too_many_files
