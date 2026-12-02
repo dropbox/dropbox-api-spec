@@ -994,6 +994,8 @@ union PermissionDeniedReason
     restricted_by_parent_folder
         "Policy cannot be changed due to restrictions from parent folder."
     insufficient_plan InsufficientPlan
+    folder_contains_shared_folder
+        "Folder contains another shared folder."
 
 
 route list_file_members/batch (ListFileMembersBatchArg, List(ListFileMembersBatchResult), SharingUserError)
@@ -2345,6 +2347,10 @@ union UnshareFolderError
         "The current user does not have permission to perform this action."
     too_many_files
         "This shared folder has too many files to be unshared."
+    folder_is_inside_shared_folder
+        "This shared folder is inside another shared folder"
+    folder_contains_shared_folder
+        "This shared folder contains another shared folder."
 
 union UpdateFolderMemberError
     access_error SharedFolderAccessError
