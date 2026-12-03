@@ -42609,6 +42609,7 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.sso_remove_cert_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.sso_remove_login_url_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.sso_remove_logout_url_details'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.retrieve_frozen_file_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.team_folder_change_status_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.team_folder_create_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.team_folder_downgrade_details'
@@ -46588,6 +46589,7 @@ components:
             - reseller_support_change_policy_details
             - reseller_support_session_end_details
             - reseller_support_session_start_details
+            - retrieve_frozen_file_details
             - rewind_folder_details
             - rewind_policy_changed_details
             - risc_security_event_details
@@ -47927,6 +47929,17 @@ components:
         - .tag
         type: object
       - $ref: '#/components/schemas/team_log_stone_gen.ResellerSupportSessionStartDetails'
+    team_log_stone_gen.EventDetails.retrieve_frozen_file_details:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - retrieve_frozen_file_details
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.RetrieveFrozenFileDetails'
     team_log_stone_gen.EventDetails.rewind_folder_details:
       allOf:
       - properties:
@@ -51001,6 +51014,7 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.sso_remove_cert'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.sso_remove_login_url'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.sso_remove_logout_url'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventType.retrieve_frozen_file'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.team_folder_change_status'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.team_folder_create'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.team_folder_downgrade'
@@ -55306,6 +55320,7 @@ components:
             - reseller_support_change_policy
             - reseller_support_session_end
             - reseller_support_session_start
+            - retrieve_frozen_file
             - rewind_folder
             - rewind_policy_changed
             - risc_security_event
@@ -56758,6 +56773,18 @@ components:
         type: object
       - $ref: '#/components/schemas/team_log_stone_gen.ResellerSupportSessionStartType'
       description: (logins) Started reseller support session
+    team_log_stone_gen.EventType.retrieve_frozen_file:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - retrieve_frozen_file
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.RetrieveFrozenFileType'
+      description: (team_folders) Retrieved file from frozen folder
     team_log_stone_gen.EventType.rewind_folder:
       allOf:
       - properties:
@@ -60129,6 +60156,7 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.sso_remove_cert'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.sso_remove_login_url'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.sso_remove_logout_url'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.retrieve_frozen_file'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.team_folder_change_status'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.team_folder_create'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.team_folder_downgrade'
@@ -64413,6 +64441,16 @@ components:
         .tag:
           enum:
           - reseller_support_session_start
+          type: string
+      required:
+      - .tag
+      type: object
+    team_log_stone_gen.EventTypeArg.retrieve_frozen_file:
+      description: (team_folders) Retrieved file from frozen folder
+      properties:
+        .tag:
+          enum:
+          - retrieve_frozen_file
           type: string
       required:
       - .tag
@@ -78031,6 +78069,42 @@ components:
     team_log_stone_gen.ResellerSupportSessionStartType:
       examples:
       - description: (logins) Started reseller support session
+      properties:
+        description:
+          type: string
+      required:
+      - description
+      type: object
+    team_log_stone_gen.RetrieveFrozenFileDetails:
+      description: Retrieved file from frozen folder.
+      examples:
+      - dest_asset_index: 3
+        parent_asset_index: 3
+        src_asset_index: 3
+      properties:
+        dest_asset_index:
+          description: Destination asset position in the Assets list.
+          format: uint64
+          minimum: 0
+          type: integer
+        parent_asset_index:
+          description: Parent asset position in the Assets list.
+          format: uint64
+          minimum: 0
+          type: integer
+        src_asset_index:
+          description: Source asset position in the Assets list.
+          format: uint64
+          minimum: 0
+          type: integer
+      required:
+      - dest_asset_index
+      - parent_asset_index
+      - src_asset_index
+      type: object
+    team_log_stone_gen.RetrieveFrozenFileType:
+      examples:
+      - description: (team_folders) Retrieved file from frozen folder
       properties:
         description:
           type: string
