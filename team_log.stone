@@ -6755,6 +6755,20 @@ struct SsoRemoveLogoutUrlDetails
     example default
         previous_value = "abc"
 
+struct RetrieveFrozenFileDetails
+    "Retrieved file from frozen folder."
+    src_asset_index UInt64
+        "Source asset position in the Assets list."
+    dest_asset_index UInt64
+        "Destination asset position in the Assets list."
+    parent_asset_index UInt64
+        "Parent asset position in the Assets list."
+
+    example default
+        src_asset_index = 3
+        dest_asset_index = 3
+        parent_asset_index = 3
+
 struct TeamFolderChangeStatusDetails
     "Changed archival status of team folder."
     new_value team.TeamFolderStatus
@@ -8833,6 +8847,7 @@ union EventDetails
     sso_remove_cert_details SsoRemoveCertDetails
     sso_remove_login_url_details SsoRemoveLoginUrlDetails
     sso_remove_logout_url_details SsoRemoveLogoutUrlDetails
+    retrieve_frozen_file_details RetrieveFrozenFileDetails
     team_folder_change_status_details TeamFolderChangeStatusDetails
     team_folder_create_details TeamFolderCreateDetails
     team_folder_downgrade_details TeamFolderDowngradeDetails
@@ -11842,6 +11857,12 @@ struct SsoRemoveLogoutUrlType
     example default
         description = "(sso) Removed sign-out URL for SSO"
 
+struct RetrieveFrozenFileType
+    description String
+
+    example default
+        description = "(team_folders) Retrieved file from frozen folder"
+
 struct TeamFolderChangeStatusType
     description String
 
@@ -13814,6 +13835,8 @@ union EventType
         "(sso) Removed sign-in URL for SSO"
     sso_remove_logout_url SsoRemoveLogoutUrlType
         "(sso) Removed sign-out URL for SSO"
+    retrieve_frozen_file RetrieveFrozenFileType
+        "(team_folders) Retrieved file from frozen folder"
     team_folder_change_status TeamFolderChangeStatusType
         "(team_folders) Changed archival status of team folder"
     team_folder_create TeamFolderCreateType
@@ -15106,6 +15129,8 @@ union EventTypeArg
         "(sso) Removed sign-in URL for SSO"
     sso_remove_logout_url
         "(sso) Removed sign-out URL for SSO"
+    retrieve_frozen_file
+        "(team_folders) Retrieved file from frozen folder"
     team_folder_change_status
         "(team_folders) Changed archival status of team folder"
     team_folder_create
