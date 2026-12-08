@@ -5166,6 +5166,78 @@ struct ProtectReportViewDetails
         report_section = items
         report_metric = items_all
 
+struct ProtectTrustedCollaboratorsListCreatedDetails
+    "Created a Dropbox Protect trusted collaborators list."
+    trusted_collaborators_list_id String
+        "ID."
+    name String
+        "Name."
+    domains_added List(String)?
+        "Domains added to the trusted collaborators list."
+    emails_added List(EmailAddress)?
+        "Email addresses added to the trusted collaborators list."
+    apps_added List(String)?
+        "Apps added to the trusted collaborators list: dropbox, google_drive or microsoft."
+
+    example default
+        trusted_collaborators_list_id = "4a8f2c1e-6b3d-4e9a-9c7f-2d5b8e1a3f60"
+        name = "Approved vendors"
+        domains_added = ["partner.example.com"]
+        emails_added = ["alice@example.com"]
+        apps_added = ["google_drive"]
+
+struct ProtectTrustedCollaboratorsListDeletedDetails
+    "Deleted a Dropbox Protect trusted collaborators list."
+    trusted_collaborators_list_id String
+        "ID."
+    name String
+        "Name."
+    domains_removed List(String)?
+        "Domains removed from the trusted collaborators list."
+    emails_removed List(EmailAddress)?
+        "Email addresses removed from the trusted collaborators list."
+    apps_removed List(String)?
+        "Apps removed from the trusted collaborators list: dropbox, google_drive or microsoft."
+
+    example default
+        trusted_collaborators_list_id = "4a8f2c1e-6b3d-4e9a-9c7f-2d5b8e1a3f60"
+        name = "Approved vendors"
+        domains_removed = ["former-partner.example.com"]
+        emails_removed = ["bob@example.com"]
+        apps_removed = ["microsoft"]
+
+struct ProtectTrustedCollaboratorsListModifiedDetails
+    "Modified a Dropbox Protect trusted collaborators list."
+    trusted_collaborators_list_id String
+        "ID."
+    name String
+        "Name."
+    previous_name String?
+        "Previous name."
+    domains_added List(String)?
+        "Domains added to the trusted collaborators list."
+    emails_added List(EmailAddress)?
+        "Email addresses added to the trusted collaborators list."
+    apps_added List(String)?
+        "Apps added to the trusted collaborators list: dropbox, google_drive or microsoft."
+    domains_removed List(String)?
+        "Domains removed from the trusted collaborators list."
+    emails_removed List(EmailAddress)?
+        "Email addresses removed from the trusted collaborators list."
+    apps_removed List(String)?
+        "Apps removed from the trusted collaborators list: dropbox, google_drive or microsoft."
+
+    example default
+        trusted_collaborators_list_id = "4a8f2c1e-6b3d-4e9a-9c7f-2d5b8e1a3f60"
+        name = "Approved vendors"
+        previous_name = "Vendors"
+        domains_added = ["partner.example.com"]
+        emails_added = ["alice@example.com"]
+        apps_added = ["google_drive"]
+        domains_removed = ["former-partner.example.com"]
+        emails_removed = ["bob@example.com"]
+        apps_removed = ["microsoft"]
+
 struct ClassificationCreateReportDetails
     "Created Classification report."
 
@@ -8671,6 +8743,9 @@ union EventDetails
     protect_policy_scheduled_details ProtectPolicyScheduledDetails
     protect_policy_updated_details ProtectPolicyUpdatedDetails
     protect_report_view_details ProtectReportViewDetails
+    protect_trusted_collaborators_list_created_details ProtectTrustedCollaboratorsListCreatedDetails
+    protect_trusted_collaborators_list_deleted_details ProtectTrustedCollaboratorsListDeletedDetails
+    protect_trusted_collaborators_list_modified_details ProtectTrustedCollaboratorsListModifiedDetails
     classification_create_report_details ClassificationCreateReportDetails
     classification_create_report_fail_details ClassificationCreateReportFailDetails
     emm_create_exceptions_report_details EmmCreateExceptionsReportDetails
@@ -10800,6 +10875,24 @@ struct ProtectReportViewType
 
     example default
         description = "(protect) Viewed a Dropbox Protect report"
+
+struct ProtectTrustedCollaboratorsListCreatedType
+    description String
+
+    example default
+        description = "(protect) Created a Dropbox Protect trusted collaborators list"
+
+struct ProtectTrustedCollaboratorsListDeletedType
+    description String
+
+    example default
+        description = "(protect) Deleted a Dropbox Protect trusted collaborators list"
+
+struct ProtectTrustedCollaboratorsListModifiedType
+    description String
+
+    example default
+        description = "(protect) Modified a Dropbox Protect trusted collaborators list"
 
 struct ClassificationCreateReportType
     description String
@@ -13483,6 +13576,12 @@ union EventType
         "(protect) Updated a Dropbox Protect policy"
     protect_report_view ProtectReportViewType
         "(protect) Viewed a Dropbox Protect report"
+    protect_trusted_collaborators_list_created ProtectTrustedCollaboratorsListCreatedType
+        "(protect) Created a Dropbox Protect trusted collaborators list"
+    protect_trusted_collaborators_list_deleted ProtectTrustedCollaboratorsListDeletedType
+        "(protect) Deleted a Dropbox Protect trusted collaborators list"
+    protect_trusted_collaborators_list_modified ProtectTrustedCollaboratorsListModifiedType
+        "(protect) Modified a Dropbox Protect trusted collaborators list"
     classification_create_report ClassificationCreateReportType
         "(reports) Created Classification report"
     classification_create_report_fail ClassificationCreateReportFailType
@@ -14777,6 +14876,12 @@ union EventTypeArg
         "(protect) Updated a Dropbox Protect policy"
     protect_report_view
         "(protect) Viewed a Dropbox Protect report"
+    protect_trusted_collaborators_list_created
+        "(protect) Created a Dropbox Protect trusted collaborators list"
+    protect_trusted_collaborators_list_deleted
+        "(protect) Deleted a Dropbox Protect trusted collaborators list"
+    protect_trusted_collaborators_list_modified
+        "(protect) Modified a Dropbox Protect trusted collaborators list"
     classification_create_report
         "(reports) Created Classification report"
     classification_create_report_fail
