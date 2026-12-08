@@ -42433,6 +42433,9 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.protect_policy_scheduled_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.protect_policy_updated_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.protect_report_view_details'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.protect_trusted_collaborators_list_created_details'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.protect_trusted_collaborators_list_deleted_details'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.protect_trusted_collaborators_list_modified_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.classification_create_report_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.classification_create_report_fail_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.emm_create_exceptions_report_details'
@@ -46573,6 +46576,9 @@ components:
             - protect_policy_scheduled_details
             - protect_policy_updated_details
             - protect_report_view_details
+            - protect_trusted_collaborators_list_created_details
+            - protect_trusted_collaborators_list_deleted_details
+            - protect_trusted_collaborators_list_modified_details
             - ransomware_alert_create_report_details
             - ransomware_alert_create_report_failed_details
             - ransomware_restore_process_completed_details
@@ -47753,6 +47759,39 @@ components:
         - .tag
         type: object
       - $ref: '#/components/schemas/team_log_stone_gen.ProtectReportViewDetails'
+    team_log_stone_gen.EventDetails.protect_trusted_collaborators_list_created_details:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - protect_trusted_collaborators_list_created_details
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.ProtectTrustedCollaboratorsListCreatedDetails'
+    team_log_stone_gen.EventDetails.protect_trusted_collaborators_list_deleted_details:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - protect_trusted_collaborators_list_deleted_details
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.ProtectTrustedCollaboratorsListDeletedDetails'
+    team_log_stone_gen.EventDetails.protect_trusted_collaborators_list_modified_details:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - protect_trusted_collaborators_list_modified_details
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.ProtectTrustedCollaboratorsListModifiedDetails'
     team_log_stone_gen.EventDetails.ransomware_alert_create_report_details:
       allOf:
       - properties:
@@ -50838,6 +50877,9 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.protect_policy_scheduled'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.protect_policy_updated'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.protect_report_view'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventType.protect_trusted_collaborators_list_created'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventType.protect_trusted_collaborators_list_deleted'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventType.protect_trusted_collaborators_list_modified'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.classification_create_report'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.classification_create_report_fail'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.emm_create_exceptions_report'
@@ -55304,6 +55346,9 @@ components:
             - protect_policy_scheduled
             - protect_policy_updated
             - protect_report_view
+            - protect_trusted_collaborators_list_created
+            - protect_trusted_collaborators_list_deleted
+            - protect_trusted_collaborators_list_modified
             - ransomware_alert_create_report
             - ransomware_alert_create_report_failed
             - ransomware_restore_process_completed
@@ -56580,6 +56625,42 @@ components:
         type: object
       - $ref: '#/components/schemas/team_log_stone_gen.ProtectReportViewType'
       description: (protect) Viewed a Dropbox Protect report
+    team_log_stone_gen.EventType.protect_trusted_collaborators_list_created:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - protect_trusted_collaborators_list_created
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.ProtectTrustedCollaboratorsListCreatedType'
+      description: (protect) Created a Dropbox Protect trusted collaborators list
+    team_log_stone_gen.EventType.protect_trusted_collaborators_list_deleted:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - protect_trusted_collaborators_list_deleted
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.ProtectTrustedCollaboratorsListDeletedType'
+      description: (protect) Deleted a Dropbox Protect trusted collaborators list
+    team_log_stone_gen.EventType.protect_trusted_collaborators_list_modified:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - protect_trusted_collaborators_list_modified
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.ProtectTrustedCollaboratorsListModifiedType'
+      description: (protect) Modified a Dropbox Protect trusted collaborators list
     team_log_stone_gen.EventType.ransomware_alert_create_report:
       allOf:
       - properties:
@@ -59980,6 +60061,9 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.protect_policy_scheduled'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.protect_policy_updated'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.protect_report_view'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.protect_trusted_collaborators_list_created'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.protect_trusted_collaborators_list_deleted'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.protect_trusted_collaborators_list_modified'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.classification_create_report'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.classification_create_report_fail'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.emm_create_exceptions_report'
@@ -64280,6 +64364,36 @@ components:
         .tag:
           enum:
           - protect_report_view
+          type: string
+      required:
+      - .tag
+      type: object
+    team_log_stone_gen.EventTypeArg.protect_trusted_collaborators_list_created:
+      description: (protect) Created a Dropbox Protect trusted collaborators list
+      properties:
+        .tag:
+          enum:
+          - protect_trusted_collaborators_list_created
+          type: string
+      required:
+      - .tag
+      type: object
+    team_log_stone_gen.EventTypeArg.protect_trusted_collaborators_list_deleted:
+      description: (protect) Deleted a Dropbox Protect trusted collaborators list
+      properties:
+        .tag:
+          enum:
+          - protect_trusted_collaborators_list_deleted
+          type: string
+      required:
+      - .tag
+      type: object
+    team_log_stone_gen.EventTypeArg.protect_trusted_collaborators_list_modified:
+      description: (protect) Modified a Dropbox Protect trusted collaborators list
+      properties:
+        .tag:
+          enum:
+          - protect_trusted_collaborators_list_modified
           type: string
       required:
       - .tag
@@ -77438,6 +77552,199 @@ components:
     team_log_stone_gen.ProtectReportViewType:
       examples:
       - description: (protect) Viewed a Dropbox Protect report
+      properties:
+        description:
+          type: string
+      required:
+      - description
+      type: object
+    team_log_stone_gen.ProtectTrustedCollaboratorsListCreatedDetails:
+      description: Created a Dropbox Protect trusted collaborators list.
+      examples:
+      - apps_added:
+        - google_drive
+        domains_added:
+        - partner.example.com
+        emails_added:
+        - alice@example.com
+        name: Approved vendors
+        trusted_collaborators_list_id: 4a8f2c1e-6b3d-4e9a-9c7f-2d5b8e1a3f60
+      properties:
+        apps_added:
+          description: 'Apps added to the trusted collaborators list: dropbox, google_drive
+            or microsoft.'
+          items:
+            type: string
+          type:
+          - array
+          - "null"
+        domains_added:
+          description: Domains added to the trusted collaborators list.
+          items:
+            type: string
+          type:
+          - array
+          - "null"
+        emails_added:
+          description: Email addresses added to the trusted collaborators list.
+          items:
+            $ref: '#/components/schemas/team_log_stone_gen.EmailAddress'
+          type:
+          - array
+          - "null"
+        name:
+          description: Name.
+          type: string
+        trusted_collaborators_list_id:
+          description: ID.
+          type: string
+      required:
+      - name
+      - trusted_collaborators_list_id
+      type: object
+    team_log_stone_gen.ProtectTrustedCollaboratorsListCreatedType:
+      examples:
+      - description: (protect) Created a Dropbox Protect trusted collaborators list
+      properties:
+        description:
+          type: string
+      required:
+      - description
+      type: object
+    team_log_stone_gen.ProtectTrustedCollaboratorsListDeletedDetails:
+      description: Deleted a Dropbox Protect trusted collaborators list.
+      examples:
+      - apps_removed:
+        - microsoft
+        domains_removed:
+        - former-partner.example.com
+        emails_removed:
+        - bob@example.com
+        name: Approved vendors
+        trusted_collaborators_list_id: 4a8f2c1e-6b3d-4e9a-9c7f-2d5b8e1a3f60
+      properties:
+        apps_removed:
+          description: 'Apps removed from the trusted collaborators list: dropbox,
+            google_drive or microsoft.'
+          items:
+            type: string
+          type:
+          - array
+          - "null"
+        domains_removed:
+          description: Domains removed from the trusted collaborators list.
+          items:
+            type: string
+          type:
+          - array
+          - "null"
+        emails_removed:
+          description: Email addresses removed from the trusted collaborators list.
+          items:
+            $ref: '#/components/schemas/team_log_stone_gen.EmailAddress'
+          type:
+          - array
+          - "null"
+        name:
+          description: Name.
+          type: string
+        trusted_collaborators_list_id:
+          description: ID.
+          type: string
+      required:
+      - name
+      - trusted_collaborators_list_id
+      type: object
+    team_log_stone_gen.ProtectTrustedCollaboratorsListDeletedType:
+      examples:
+      - description: (protect) Deleted a Dropbox Protect trusted collaborators list
+      properties:
+        description:
+          type: string
+      required:
+      - description
+      type: object
+    team_log_stone_gen.ProtectTrustedCollaboratorsListModifiedDetails:
+      description: Modified a Dropbox Protect trusted collaborators list.
+      examples:
+      - apps_added:
+        - google_drive
+        apps_removed:
+        - microsoft
+        domains_added:
+        - partner.example.com
+        domains_removed:
+        - former-partner.example.com
+        emails_added:
+        - alice@example.com
+        emails_removed:
+        - bob@example.com
+        name: Approved vendors
+        previous_name: Vendors
+        trusted_collaborators_list_id: 4a8f2c1e-6b3d-4e9a-9c7f-2d5b8e1a3f60
+      properties:
+        apps_added:
+          description: 'Apps added to the trusted collaborators list: dropbox, google_drive
+            or microsoft.'
+          items:
+            type: string
+          type:
+          - array
+          - "null"
+        apps_removed:
+          description: 'Apps removed from the trusted collaborators list: dropbox,
+            google_drive or microsoft.'
+          items:
+            type: string
+          type:
+          - array
+          - "null"
+        domains_added:
+          description: Domains added to the trusted collaborators list.
+          items:
+            type: string
+          type:
+          - array
+          - "null"
+        domains_removed:
+          description: Domains removed from the trusted collaborators list.
+          items:
+            type: string
+          type:
+          - array
+          - "null"
+        emails_added:
+          description: Email addresses added to the trusted collaborators list.
+          items:
+            $ref: '#/components/schemas/team_log_stone_gen.EmailAddress'
+          type:
+          - array
+          - "null"
+        emails_removed:
+          description: Email addresses removed from the trusted collaborators list.
+          items:
+            $ref: '#/components/schemas/team_log_stone_gen.EmailAddress'
+          type:
+          - array
+          - "null"
+        name:
+          description: Name.
+          type: string
+        previous_name:
+          description: Previous name.
+          type:
+          - string
+          - "null"
+        trusted_collaborators_list_id:
+          description: ID.
+          type: string
+      required:
+      - name
+      - trusted_collaborators_list_id
+      type: object
+    team_log_stone_gen.ProtectTrustedCollaboratorsListModifiedType:
+      examples:
+      - description: (protect) Modified a Dropbox Protect trusted collaborators list
       properties:
         description:
           type: string
