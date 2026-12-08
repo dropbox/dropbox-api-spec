@@ -8974,6 +8974,7 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.sso_remove_cert_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.sso_remove_login_url_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.sso_remove_logout_url_details'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.freeze_team_folder_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.retrieve_frozen_file_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.team_folder_change_status_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.team_folder_create_details'
@@ -11315,6 +11316,17 @@ components:
         - .tag
         type: object
       - $ref: '#/components/schemas/team_log_stone_gen.FolderOverviewItemUnpinnedDetails'
+    team_log_stone_gen.EventDetails.freeze_team_folder_details:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - freeze_team_folder_details
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.FreezeTeamFolderDetails'
     team_log_stone_gen.EventDetails.google_sso_change_policy_details:
       allOf:
       - properties:
@@ -12743,6 +12755,7 @@ components:
             - folder_overview_description_changed_details
             - folder_overview_item_pinned_details
             - folder_overview_item_unpinned_details
+            - freeze_team_folder_details
             - google_sso_change_policy_details
             - governance_policy_add_folder_failed_details
             - governance_policy_add_folders_details
@@ -17418,6 +17431,7 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.sso_remove_cert'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.sso_remove_login_url'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.sso_remove_logout_url'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventType.freeze_team_folder'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.retrieve_frozen_file'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.team_folder_change_status'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.team_folder_create'
@@ -19981,6 +19995,18 @@ components:
         type: object
       - $ref: '#/components/schemas/team_log_stone_gen.FolderOverviewItemUnpinnedType'
       description: (file_operations) Unpinned item from folder overview
+    team_log_stone_gen.EventType.freeze_team_folder:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - freeze_team_folder
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.FreezeTeamFolderType'
+      description: (team_folders) Froze team folder
     team_log_stone_gen.EventType.google_sso_change_policy:
       allOf:
       - properties:
@@ -21514,6 +21540,7 @@ components:
             - folder_overview_description_changed
             - folder_overview_item_pinned
             - folder_overview_item_unpinned
+            - freeze_team_folder
             - google_sso_change_policy
             - governance_policy_add_folder_failed
             - governance_policy_add_folders
@@ -26602,6 +26629,7 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.sso_remove_cert'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.sso_remove_login_url'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.sso_remove_logout_url'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.freeze_team_folder'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.retrieve_frozen_file'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.team_folder_change_status'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.team_folder_create'
@@ -28766,6 +28794,16 @@ components:
         .tag:
           enum:
           - folder_overview_item_unpinned
+          type: string
+      required:
+      - .tag
+      type: object
+    team_log_stone_gen.EventTypeArg.freeze_team_folder:
+      description: (team_folders) Froze team folder
+      properties:
+        .tag:
+          enum:
+          - freeze_team_folder
           type: string
       required:
       - .tag
@@ -35661,6 +35699,19 @@ components:
     team_log_stone_gen.FolderOverviewItemUnpinnedType:
       examples:
       - description: (file_operations) Unpinned item from folder overview
+      properties:
+        description:
+          type: string
+      required:
+      - description
+      type: object
+    team_log_stone_gen.FreezeTeamFolderDetails:
+      description: Froze team folder.
+      properties: {}
+      type: object
+    team_log_stone_gen.FreezeTeamFolderType:
+      examples:
+      - description: (team_folders) Froze team folder
       properties:
         description:
           type: string
