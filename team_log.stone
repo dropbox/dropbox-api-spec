@@ -6827,6 +6827,9 @@ struct SsoRemoveLogoutUrlDetails
     example default
         previous_value = "abc"
 
+struct FreezeTeamFolderDetails
+    "Froze team folder."
+
 struct RetrieveFrozenFileDetails
     "Retrieved file from frozen folder."
     src_asset_index UInt64
@@ -8922,6 +8925,7 @@ union EventDetails
     sso_remove_cert_details SsoRemoveCertDetails
     sso_remove_login_url_details SsoRemoveLoginUrlDetails
     sso_remove_logout_url_details SsoRemoveLogoutUrlDetails
+    freeze_team_folder_details FreezeTeamFolderDetails
     retrieve_frozen_file_details RetrieveFrozenFileDetails
     team_folder_change_status_details TeamFolderChangeStatusDetails
     team_folder_create_details TeamFolderCreateDetails
@@ -11950,6 +11954,12 @@ struct SsoRemoveLogoutUrlType
     example default
         description = "(sso) Removed sign-out URL for SSO"
 
+struct FreezeTeamFolderType
+    description String
+
+    example default
+        description = "(team_folders) Froze team folder"
+
 struct RetrieveFrozenFileType
     description String
 
@@ -13934,6 +13944,8 @@ union EventType
         "(sso) Removed sign-in URL for SSO"
     sso_remove_logout_url SsoRemoveLogoutUrlType
         "(sso) Removed sign-out URL for SSO"
+    freeze_team_folder FreezeTeamFolderType
+        "(team_folders) Froze team folder"
     retrieve_frozen_file RetrieveFrozenFileType
         "(team_folders) Retrieved file from frozen folder"
     team_folder_change_status TeamFolderChangeStatusType
@@ -15234,6 +15246,8 @@ union EventTypeArg
         "(sso) Removed sign-in URL for SSO"
     sso_remove_logout_url
         "(sso) Removed sign-out URL for SSO"
+    freeze_team_folder
+        "(team_folders) Froze team folder"
     retrieve_frozen_file
         "(team_folders) Retrieved file from frozen folder"
     team_folder_change_status
