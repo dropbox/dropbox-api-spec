@@ -1573,8 +1573,9 @@ components:
       - $ref: '#/components/schemas/riviera_api_v2.MarkdownExtractOptions'
       description: |-
         Convert a document to markdown, preserving structure such as headings,
-         lists, and tables. Supported formats: .binder, .docx, .html, .paper,
-         .papert, .pptx, .xlsx, .gsheet, .ods, .pdf. At most 50 MB.
+         lists, and tables. Supported formats: .binder, .csv, .docx, .eml, .htm,
+         .html, .jpeg, .jpg, .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet,
+         .ods, .pdf, .zip. At most 50 MB.
     riviera_api_v2.ExtractType.ocr:
       allOf:
       - properties:
@@ -4518,8 +4519,9 @@ paths:
 
          Asynchronous document-to-markdown conversion for supported file formats.
 
-         Supported formats: .binder, .docx, .html, .paper, .papert, .pptx, .xlsx,
-         .gsheet, .ods, .pdf. Files in other formats fail with
+         Supported formats: .binder, .csv, .docx, .eml, .htm, .html, .jpeg, .jpg,
+         .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip.
+         Files in other formats fail with
          `MarkdownConversionApiV2Error.user_error`.
 
          Size limit: the source file must be at most 50 MB. Larger files fail with
