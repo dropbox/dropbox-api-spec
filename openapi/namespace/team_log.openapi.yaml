@@ -8985,6 +8985,7 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.team_folder_space_limits_change_limit_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.team_folder_space_limits_change_notification_target_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.team_selective_sync_settings_changed_details'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.thaw_team_folder_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.account_capture_change_policy_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.admin_email_reminders_changed_details'
       - $ref: '#/components/schemas/team_log_stone_gen.EventDetails.ai_third_party_sharing_dropbox_base_policy_changed_details'
@@ -13196,6 +13197,7 @@ components:
             - tfa_remove_exception_details
             - tfa_remove_security_key_details
             - tfa_reset_details
+            - thaw_team_folder_details
             - top_level_content_policy_changed_details
             - two_account_change_policy_details
             - undo_naming_convention_details
@@ -16829,6 +16831,17 @@ components:
         - .tag
         type: object
       - $ref: '#/components/schemas/team_log_stone_gen.TfaResetDetails'
+    team_log_stone_gen.EventDetails.thaw_team_folder_details:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - thaw_team_folder_details
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.ThawTeamFolderDetails'
     team_log_stone_gen.EventDetails.top_level_content_policy_changed_details:
       allOf:
       - properties:
@@ -17442,6 +17455,7 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.team_folder_space_limits_change_limit'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.team_folder_space_limits_change_notification_target'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.team_selective_sync_settings_changed'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventType.thaw_team_folder'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.account_capture_change_policy'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.admin_email_reminders_changed'
       - $ref: '#/components/schemas/team_log_stone_gen.EventType.ai_third_party_sharing_dropbox_base_policy_changed'
@@ -21980,6 +21994,7 @@ components:
             - tfa_remove_exception
             - tfa_remove_security_key
             - tfa_reset
+            - thaw_team_folder
             - top_level_content_policy_changed
             - two_account_change_policy
             - undo_naming_convention
@@ -26013,6 +26028,18 @@ components:
         type: object
       - $ref: '#/components/schemas/team_log_stone_gen.TfaResetType'
       description: (tfa) Reset two-factor authentication for team member
+    team_log_stone_gen.EventType.thaw_team_folder:
+      allOf:
+      - properties:
+          .tag:
+            enum:
+            - thaw_team_folder
+            type: string
+        required:
+        - .tag
+        type: object
+      - $ref: '#/components/schemas/team_log_stone_gen.ThawTeamFolderType'
+      description: (team_folders) Thawed team folder
     team_log_stone_gen.EventType.top_level_content_policy_changed:
       allOf:
       - properties:
@@ -26640,6 +26667,7 @@ components:
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.team_folder_space_limits_change_limit'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.team_folder_space_limits_change_notification_target'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.team_selective_sync_settings_changed'
+      - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.thaw_team_folder'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.account_capture_change_policy'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.admin_email_reminders_changed'
       - $ref: '#/components/schemas/team_log_stone_gen.EventTypeArg.ai_third_party_sharing_dropbox_base_policy_changed'
@@ -33273,6 +33301,16 @@ components:
         .tag:
           enum:
           - tfa_reset
+          type: string
+      required:
+      - .tag
+      type: object
+    team_log_stone_gen.EventTypeArg.thaw_team_folder:
+      description: (team_folders) Thawed team folder
+      properties:
+        .tag:
+          enum:
+          - thaw_team_folder
           type: string
       required:
       - .tag
@@ -52150,6 +52188,19 @@ components:
     team_log_stone_gen.TfaResetType:
       examples:
       - description: (tfa) Reset two-factor authentication for team member
+      properties:
+        description:
+          type: string
+      required:
+      - description
+      type: object
+    team_log_stone_gen.ThawTeamFolderDetails:
+      description: Thawed team folder.
+      properties: {}
+      type: object
+    team_log_stone_gen.ThawTeamFolderType:
+      examples:
+      - description: (team_folders) Thawed team folder
       properties:
         description:
           type: string
