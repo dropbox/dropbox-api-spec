@@ -6924,6 +6924,9 @@ struct TeamSelectiveSyncSettingsChangedDetails
         previous_value = default
         new_value = default
 
+struct ThawTeamFolderDetails
+    "Thawed team folder."
+
 struct AccountCaptureChangePolicyDetails
     "Changed account capture setting on team domain."
     new_value AccountCapturePolicy
@@ -8936,6 +8939,7 @@ union EventDetails
     team_folder_space_limits_change_limit_details TeamFolderSpaceLimitsChangeLimitDetails
     team_folder_space_limits_change_notification_target_details TeamFolderSpaceLimitsChangeNotificationTargetDetails
     team_selective_sync_settings_changed_details TeamSelectiveSyncSettingsChangedDetails
+    thaw_team_folder_details ThawTeamFolderDetails
     account_capture_change_policy_details AccountCaptureChangePolicyDetails
     admin_email_reminders_changed_details AdminEmailRemindersChangedDetails
     ai_third_party_sharing_dropbox_base_policy_changed_details AiThirdPartySharingDropboxBasePolicyChangedDetails
@@ -12020,6 +12024,12 @@ struct TeamSelectiveSyncSettingsChangedType
     example default
         description = "(team_folders) Changed sync default"
 
+struct ThawTeamFolderType
+    description String
+
+    example default
+        description = "(team_folders) Thawed team folder"
+
 struct AccountCaptureChangePolicyType
     description String
 
@@ -13966,6 +13976,8 @@ union EventType
         "(team_folders) Changed team folder space limit notification target"
     team_selective_sync_settings_changed TeamSelectiveSyncSettingsChangedType
         "(team_folders) Changed sync default"
+    thaw_team_folder ThawTeamFolderType
+        "(team_folders) Thawed team folder"
     account_capture_change_policy AccountCaptureChangePolicyType
         "(team_policies) Changed account capture setting on team domain"
     admin_email_reminders_changed AdminEmailRemindersChangedType
@@ -15268,6 +15280,8 @@ union EventTypeArg
         "(team_folders) Changed team folder space limit notification target"
     team_selective_sync_settings_changed
         "(team_folders) Changed sync default"
+    thaw_team_folder
+        "(team_folders) Thawed team folder"
     account_capture_change_policy
         "(team_policies) Changed account capture setting on team domain"
     admin_email_reminders_changed
